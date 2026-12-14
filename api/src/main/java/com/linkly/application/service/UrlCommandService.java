@@ -1,5 +1,6 @@
 package com.linkly.application.service;
 
+import java.time.Clock;
 import java.time.Instant;
 import java.util.Locale;
 import java.util.Set;
@@ -22,21 +23,24 @@ public class UrlCommandService {
 
     private final UrlRepository urlRepository;
     private final ShortCodeGenerator shortCodeGenerator;
+    private final Clock clock;
     private final String baseUrl;
 
     public UrlCommandService(
             UrlRepository urlRepository,
             ShortCodeGenerator shortCodeGenerator,
+            Clock clock,
             @Value("${linkly.base-url}") String baseUrl) {
         this.urlRepository = urlRepository;
         this.shortCodeGenerator = shortCodeGenerator;
+        this.clock = clock;
         this.baseUrl = baseUrl;
     }
 
     public ShortenResponse shorten(ShortenRequest request) {
         rejectSelfReferentialUrl(request.originalUrl());
         String shortCode = resolveShortCode(request.customCode());
-        ShortUrl shortUrl = new ShortUrl(0, shortCode, request.originalUrl(), Instant.now(), request.expiresAt());
+        ShortUrl shortUrl = new ShortUrl(0, shortCode, request.originalUrl(), Instant.now(clock), request.expiresAt());
         return toResponse(urlRepository.save(shortUrl));
     }
 
