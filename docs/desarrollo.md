@@ -27,7 +27,7 @@ Desde la raíz del repositorio:
 | API | 8080 | lee `api/.env` (copia de `api/.env.example`) |
 | Web | 4200 | apunta a `http://localhost:8080/api/v1` |
 
-Variables de la API (`api/.env.example`): conexión a la base de datos, `LINKLY_BASE_URL`, `CORS_ORIGINS`, `GEOIP_DB_PATH` y los límites de `RATE_LIMIT_*`.
+Variables de la API (`api/.env.example`): conexión a la base de datos, `LINKLY_BASE_URL`, `CORS_ORIGINS` y los límites de `RATE_LIMIT_*`.
 
 Imágenes Docker: `api/docker/Dockerfile` y `web/docker/Dockerfile` (Nginx; la URL de la API llega con el build arg `API_BASE_URL`).
 

@@ -30,7 +30,6 @@
 		<java.version>25</java.version>
 		<springdoc.version>3.0.1</springdoc.version>
 		<yauaa.version>8.2.0</yauaa.version>
-		<geoip2.version>5.2.0</geoip2.version>
 		<archunit.version>1.5.0</archunit.version>
 		<bucket4j.version>8.19.0</bucket4j.version>
 		<jacoco.version>0.8.14</jacoco.version>
@@ -79,11 +78,6 @@
 			<groupId>nl.basjes.parse.useragent</groupId>
 			<artifactId>yauaa</artifactId>
 			<version>${yauaa.version}</version>
-		</dependency>
-		<dependency>
-			<groupId>com.maxmind.geoip2</groupId>
-			<artifactId>geoip2</artifactId>
-			<version>${geoip2.version}</version>
 		</dependency>
 		<dependency>
 			<groupId>com.github.ben-manes.caffeine</groupId>
