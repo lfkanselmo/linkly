@@ -35,7 +35,7 @@ Imágenes Docker: `api/docker/Dockerfile` y `web/docker/Dockerfile` (Nginx; la U
 
 - Umbral: 100 % de líneas, ramas, funciones y sentencias en `api/` y `web/`, medido por el comando de pruebas.
 - `api/`: JaCoCo (`jacoco:check` en `verify`) exige el 100 % de instrucciones, ramas, líneas y métodos. Exclusión: `LinklyApplication`, solo el arranque de Spring sin lógica.
-- `web/`: pendiente de activar; se lleva al 100 % en su propia rama antes de la primera versión.
+- `web/`: Vitest con `@vitest/coverage-v8` y `coverageThresholds` al 100 % en `angular.json`. Exclusiones: `src/main.ts` y `src/app/app.config.ts` (arranque y registro de proveedores, sin lógica), `src/environments/**` (configuración) y `src/test-setup.ts` (preparación de las pruebas).
 
 ## Ramas y entornos
 
