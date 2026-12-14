@@ -7,7 +7,7 @@
   @if (result(); as response) {
     <app-card>
       <div class="result">
-        <canvas class="result__qr"></canvas>
+        <canvas class="result__qr" data-qr></canvas>
         <div class="result__info">
           <a class="result__link" [href]="response.shortUrl" target="_blank" rel="noopener">{{
             response.shortUrl

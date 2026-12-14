@@ -39,7 +39,7 @@ export class Shorten {
   constructor() {
     afterRenderEffect(() => {
       const response = this.result();
-      const canvas = this.host.nativeElement.querySelector<HTMLCanvasElement>('.result__qr');
+      const canvas = this.host.nativeElement.querySelector<HTMLCanvasElement>('[data-qr]');
       if (response && canvas) {
         QRCode.toCanvas(canvas, response.shortUrl, { width: 148, margin: 1 }).catch(
           () => undefined,
