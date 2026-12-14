@@ -34,4 +34,16 @@ class ClickEventTest {
         assertThatThrownBy(() -> new ClickEvent("aB3xQ", null, "203.0.113.1", null, null, null, null, null, null, null))
                 .isInstanceOf(InvalidClickEventException.class);
     }
+
+    @Test
+    void rejectsNullShortCode() {
+        assertThatThrownBy(() -> new ClickEvent(null, Instant.now(), "203.0.113.1", null, null, null, null, null, null, null))
+                .isInstanceOf(InvalidClickEventException.class);
+    }
+
+    @Test
+    void rejectsNullIpAddress() {
+        assertThatThrownBy(() -> new ClickEvent("aB3xQ", Instant.now(), null, null, null, null, null, null, null, null))
+                .isInstanceOf(InvalidClickEventException.class);
+    }
 }

@@ -52,4 +52,45 @@ class ShortUrlTest {
         ShortUrl shortUrl = new ShortUrl(1, "aB3xQ", "https://example.com", now, null);
         assertThat(shortUrl.isExpired(now)).isFalse();
     }
+
+    @Test
+    void createsWithPlainHttpUrl() {
+        ShortUrl shortUrl = new ShortUrl(1, "aB3xQ", "http://example.com/page", Instant.now(), null);
+
+        assertThat(shortUrl.originalUrl()).isEqualTo("http://example.com/page");
+    }
+
+    @Test
+    void rejectsNullShortCode() {
+        assertThatThrownBy(() -> new ShortUrl(1, null, "https://example.com", Instant.now(), null))
+                .isInstanceOf(InvalidShortUrlException.class);
+    }
+
+    @Test
+    void rejectsMissingCreatedAt() {
+        assertThatThrownBy(() -> new ShortUrl(1, "aB3xQ", "https://example.com", null, null))
+                .isInstanceOf(InvalidShortUrlException.class);
+    }
+
+    @Test
+    void rejectsNullUrl() {
+        assertThatThrownBy(() -> new ShortUrl(1, "aB3xQ", null, Instant.now(), null))
+                .isInstanceOf(InvalidShortUrlException.class);
+    }
+
+    @Test
+    void rejectsUrlsLongerThanTheMaximumLength() {
+        String tooLongUrl = "https://example.com/" + "a".repeat(2048);
+
+        assertThatThrownBy(() -> new ShortUrl(1, "aB3xQ", tooLongUrl, Instant.now(), null))
+                .isInstanceOf(InvalidShortUrlException.class);
+    }
+
+    @Test
+    void isNotExpiredBeforeExpiresAt() {
+        Instant now = Instant.now();
+        ShortUrl shortUrl = new ShortUrl(1, "aB3xQ", "https://example.com", now, now.plus(1, ChronoUnit.DAYS));
+
+        assertThat(shortUrl.isExpired(now)).isFalse();
+    }
 }

@@ -76,4 +76,19 @@ class StatsControllerTest {
     private String uniqueCode() {
         return "m" + UUID.randomUUID().toString().replace("-", "").substring(0, 8);
     }
+
+    @Test
+    void returnsStatsWithinAnExplicitDateRange() throws Exception {
+        String shortCode = createShortUrl();
+        clickEventRepository.save(rawClick(shortCode));
+        Instant from = Instant.now().minusSeconds(3600);
+        Instant to = Instant.now().plusSeconds(3600);
+
+        mockMvc.perform(get("/api/v1/urls/{code}/stats", shortCode)
+                        .param("groupBy", "day")
+                        .param("from", from.toString())
+                        .param("to", to.toString()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.series[0].count").value(1));
+    }
 }

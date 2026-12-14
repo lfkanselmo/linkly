@@ -87,4 +87,10 @@ class ShortenControllerTest {
     private MockHttpServletRequestBuilder shortenRequest(String body) {
         return post("/api/v1/urls").contentType(MediaType.APPLICATION_JSON).content(body);
     }
+
+    @Test
+    void rejectsARequestWithoutOriginalUrl() throws Exception {
+        mockMvc.perform(shortenRequest("{\"customCode\": \"sinUrl1\"}"))
+                .andExpect(status().isBadRequest());
+    }
 }
