@@ -9,7 +9,7 @@ describe('Stats', () => {
   let fixture: ComponentFixture<Stats>;
   let httpMock: HttpTestingController;
 
-  async function setup(code: string): Promise<void> {
+  async function setup(code?: string): Promise<void> {
     await TestBed.configureTestingModule({
       imports: [Stats],
       providers: [
@@ -17,7 +17,7 @@ describe('Stats', () => {
         provideHttpClientTesting(),
         {
           provide: ActivatedRoute,
-          useValue: { snapshot: { paramMap: convertToParamMap({ code }) } },
+          useValue: { snapshot: { paramMap: convertToParamMap(code ? { code } : {}) } },
         },
       ],
     }).compileComponents();
@@ -72,5 +72,67 @@ describe('Stats', () => {
     fixture.detectChanges();
 
     expect(fixture.nativeElement.querySelector('.empty')?.textContent).toContain('No encontramos');
+  });
+
+  function respond(code: string, expiresAt: string | null, statsAvailable = true): void {
+    httpMock.expectOne(`http://localhost:8080/api/v1/urls/${code}`).flush({
+      shortCode: code,
+      originalUrl: 'https://example.com',
+      createdAt: '2020-01-01T00:00:00Z',
+      expiresAt,
+      totalClicks: 0,
+    });
+    const statsRequest = httpMock.expectOne(
+      `http://localhost:8080/api/v1/urls/${code}/stats?groupBy=day`,
+    );
+    if (statsAvailable) {
+      statsRequest.flush({
+        totalClicks: 0,
+        series: [],
+        topBrowsers: [],
+        topOperatingSystems: [],
+        topCountries: [],
+        topReferrers: [],
+      });
+    } else {
+      statsRequest.flush('error', { status: 500, statusText: 'Server Error' });
+    }
+    fixture.detectChanges();
+  }
+
+  it('marks a link whose expiration already passed', async () => {
+    await setup('old');
+    fixture.detectChanges();
+
+    respond('old', '2000-01-01T00:00:00Z');
+
+    expect(fixture.nativeElement.querySelector('.badge--expired')).not.toBeNull();
+  });
+
+  it('does not mark a link that expires in the future', async () => {
+    await setup('future');
+    fixture.detectChanges();
+
+    respond('future', '2999-01-01T00:00:00Z');
+
+    expect(fixture.nativeElement.querySelector('.badge--expired')).toBeNull();
+  });
+
+  it('builds no chart when the statistics are unavailable', async () => {
+    await setup('nostats');
+    fixture.detectChanges();
+
+    respond('nostats', null, false);
+
+    expect(fixture.componentInstance['seriesOptions']()).toBeNull();
+  });
+
+  it('asks for an empty code when the route has none', async () => {
+    await setup();
+    fixture.detectChanges();
+
+    respond('', null);
+
+    expect(fixture.componentInstance['metadata']()?.shortCode).toBe('');
   });
 });

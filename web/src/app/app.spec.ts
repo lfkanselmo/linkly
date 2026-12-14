@@ -1,3 +1,4 @@
+import { ThemeService } from './core/services/theme';
 import { provideRouter } from '@angular/router';
 import { TestBed } from '@angular/core/testing';
 import { App } from './app';
@@ -21,5 +22,19 @@ describe('App', () => {
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.querySelector('.shell__brand')?.textContent).toContain('Linkly');
+  });
+
+  it('toggles between the dark and light themes', () => {
+    const theme = TestBed.inject(ThemeService);
+    theme.setChoice('light');
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const toggle = fixture.nativeElement.querySelector('app-button') as HTMLElement;
+
+    toggle.click();
+    expect(theme.isDark()).toBe(true);
+
+    toggle.click();
+    expect(theme.isDark()).toBe(false);
   });
 });
