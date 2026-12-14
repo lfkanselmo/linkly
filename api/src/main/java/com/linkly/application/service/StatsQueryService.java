@@ -45,7 +45,12 @@ public class StatsQueryService {
             var topCountries = executor.submit(() -> clickStatsRepository.topCountries(shortCode, TOP_N));
             var topReferrers = executor.submit(() -> clickStatsRepository.topReferrers(shortCode, TOP_N));
             return new StatsResponse(
-                    get(totalClicks), get(series), get(topBrowsers), get(topOperatingSystems), get(topCountries), get(topReferrers));
+                    get(totalClicks),
+                    get(series),
+                    get(topBrowsers),
+                    get(topOperatingSystems),
+                    get(topCountries),
+                    get(topReferrers));
         }
     }
 

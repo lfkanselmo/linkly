@@ -18,7 +18,8 @@ class ClickEventListener {
     private final GeoLocator geoLocator;
     private final ClickEventRepository clickEventRepository;
 
-    ClickEventListener(UserAgentParser userAgentParser, GeoLocator geoLocator, ClickEventRepository clickEventRepository) {
+    ClickEventListener(
+            UserAgentParser userAgentParser, GeoLocator geoLocator, ClickEventRepository clickEventRepository) {
         this.userAgentParser = userAgentParser;
         this.geoLocator = geoLocator;
         this.clickEventRepository = clickEventRepository;
@@ -34,8 +35,15 @@ class ClickEventListener {
 
     private ClickEvent enrich(ClickEvent raw, UserAgentInfo agentInfo, GeoLocation location) {
         return new ClickEvent(
-                raw.shortCode(), raw.occurredAt(), raw.ipAddress(), raw.userAgent(), raw.referer(),
-                agentInfo.browser(), agentInfo.operatingSystem(), agentInfo.deviceType(),
-                location.country(), location.city());
+                raw.shortCode(),
+                raw.occurredAt(),
+                raw.ipAddress(),
+                raw.userAgent(),
+                raw.referer(),
+                agentInfo.browser(),
+                agentInfo.operatingSystem(),
+                agentInfo.deviceType(),
+                location.country(),
+                location.city());
     }
 }

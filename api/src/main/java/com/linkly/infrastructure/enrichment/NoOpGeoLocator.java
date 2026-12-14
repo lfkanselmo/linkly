@@ -5,9 +5,7 @@ import org.springframework.stereotype.Component;
 import com.linkly.domain.model.GeoLocation;
 import com.linkly.domain.port.GeoLocator;
 
-// Placeholder hasta tener una license key de MaxMind GeoLite2 (cuenta gratuita en maxmind.com).
-// Reemplazar por un MaxmindGeoLocator que lea el .mmdb local vía com.maxmind.geoip2:geoip2,
-// ya declarado en el pom.xml.
+// País y ciudad quedan vacíos hasta integrar MaxMind GeoLite2, que exige una license key propia.
 @Component
 class NoOpGeoLocator implements GeoLocator {
 

@@ -1,13 +1,13 @@
 package com.linkly.domain.codec;
 
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
-
 import java.util.HashSet;
 import java.util.Set;
 import java.util.stream.LongStream;
 
 import org.junit.jupiter.api.Test;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class SequencePermutationTest {
 
@@ -27,8 +27,7 @@ class SequencePermutationTest {
 
     @Test
     void rejectsValuesOutOfRange() {
-        assertThatThrownBy(() -> SequencePermutation.permute(-1))
-                .isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> SequencePermutation.permute(-1)).isInstanceOf(IllegalArgumentException.class);
         assertThatThrownBy(() -> SequencePermutation.permute(4_294_967_291L))
                 .isInstanceOf(IllegalArgumentException.class);
     }

@@ -1,8 +1,5 @@
 package com.linkly.infrastructure.persistence;
 
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
-
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.UUID;
@@ -17,6 +14,9 @@ import com.linkly.domain.exception.ShortCodeConflictException;
 import com.linkly.domain.model.ShortUrl;
 import com.linkly.domain.port.UrlRepository;
 
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+
 @SpringBootTest
 @Import(TestcontainersConfiguration.class)
 class JpaUrlRepositoryTest {
@@ -28,8 +28,7 @@ class JpaUrlRepositoryTest {
     void savesAndFindsByShortCode() {
         String shortCode = uniqueCode();
         Instant createdAt = Instant.now().truncatedTo(ChronoUnit.MILLIS);
-        ShortUrl saved = urlRepository.save(
-                new ShortUrl(0, shortCode, "https://example.com/page", createdAt, null));
+        ShortUrl saved = urlRepository.save(new ShortUrl(0, shortCode, "https://example.com/page", createdAt, null));
 
         assertThat(saved.id()).isPositive();
         assertThat(urlRepository.findByShortCode(shortCode))
@@ -68,7 +67,10 @@ class JpaUrlRepositoryTest {
 
         urlRepository.save(new ShortUrl(0, shortCode, "https://example.com", Instant.now(), expiresAt));
 
-        assertThat(urlRepository.findByShortCode(shortCode)).get().extracting(ShortUrl::expiresAt).isEqualTo(expiresAt);
+        assertThat(urlRepository.findByShortCode(shortCode))
+                .get()
+                .extracting(ShortUrl::expiresAt)
+                .isEqualTo(expiresAt);
     }
 
     private String uniqueCode() {

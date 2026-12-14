@@ -43,6 +43,10 @@ class JpaUrlRepository implements UrlRepository {
 
     private ShortUrl toDomain(ShortUrlEntity entity) {
         return new ShortUrl(
-                entity.getId(), entity.getShortCode(), entity.getOriginalUrl(), entity.getCreatedAt(), entity.getExpiresAt());
+                entity.getId(),
+                entity.getShortCode(),
+                entity.getOriginalUrl(),
+                entity.getCreatedAt(),
+                entity.getExpiresAt());
     }
 }

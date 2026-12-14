@@ -1,7 +1,5 @@
 package com.linkly.infrastructure.persistence;
 
-import static org.assertj.core.api.Assertions.assertThat;
-
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.List;
@@ -13,14 +11,16 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.annotation.Import;
 
 import com.linkly.TestcontainersConfiguration;
-import com.linkly.domain.model.ClickEvent;
 import com.linkly.domain.model.ClickCountByPeriod;
+import com.linkly.domain.model.ClickEvent;
 import com.linkly.domain.model.ShortUrl;
 import com.linkly.domain.model.StatsPeriod;
 import com.linkly.domain.model.TopValue;
 import com.linkly.domain.port.ClickEventRepository;
 import com.linkly.domain.port.ClickStatsRepository;
 import com.linkly.domain.port.UrlRepository;
+
+import static org.assertj.core.api.Assertions.assertThat;
 
 @SpringBootTest
 @Import(TestcontainersConfiguration.class)
@@ -79,9 +79,42 @@ class JdbcClickStatsRepositoryTest {
         assertThat(clickStatsRepository.topReferrers(shortCode, 5)).hasSize(1);
     }
 
+    @Test
+    void groupsClicksByWeek() {
+        String shortCode = createShortUrl();
+        saveClick(shortCode, "Chrome", "Windows", "CO", null);
+        Instant now = Instant.now();
+
+        List<ClickCountByPeriod> series = clickStatsRepository.countByPeriod(
+                shortCode, now.minus(1, ChronoUnit.DAYS), now.plus(1, ChronoUnit.DAYS), StatsPeriod.WEEK);
+
+        assertThat(series).singleElement().extracting(ClickCountByPeriod::count).isEqualTo(1L);
+    }
+
+    @Test
+    void groupsClicksByMonth() {
+        String shortCode = createShortUrl();
+        saveClick(shortCode, "Chrome", "Windows", "CO", null);
+        Instant now = Instant.now();
+
+        List<ClickCountByPeriod> series = clickStatsRepository.countByPeriod(
+                shortCode, now.minus(1, ChronoUnit.DAYS), now.plus(1, ChronoUnit.DAYS), StatsPeriod.MONTH);
+
+        assertThat(series).singleElement().extracting(ClickCountByPeriod::count).isEqualTo(1L);
+    }
+
     private void saveClick(String shortCode, String browser, String os, String country, String referer) {
         clickEventRepository.save(new ClickEvent(
-                shortCode, Instant.now(), "203.0.113.1", "test-agent", referer, browser, os, "Desktop", country, "Bogota"));
+                shortCode,
+                Instant.now(),
+                "203.0.113.1",
+                "test-agent",
+                referer,
+                browser,
+                os,
+                "Desktop",
+                country,
+                "Bogota"));
     }
 
     private String createShortUrl() {

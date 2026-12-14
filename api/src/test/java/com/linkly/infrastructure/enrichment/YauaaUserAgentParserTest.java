@@ -1,8 +1,8 @@
 package com.linkly.infrastructure.enrichment;
 
-import static org.assertj.core.api.Assertions.assertThat;
-
 import org.junit.jupiter.api.Test;
+
+import static org.assertj.core.api.Assertions.assertThat;
 
 class YauaaUserAgentParserTest {
 
@@ -10,9 +10,8 @@ class YauaaUserAgentParserTest {
 
     @Test
     void parsesAKnownDesktopChromeUserAgent() {
-        String userAgent =
-                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
-                        + "Chrome/120.0.0.0 Safari/537.36";
+        String userAgent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
+                + "Chrome/120.0.0.0 Safari/537.36";
 
         var result = parser.parse(userAgent);
 

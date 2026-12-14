@@ -1,9 +1,5 @@
 package com.linkly.infrastructure.api;
 
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
-
 import java.time.Instant;
 import java.util.UUID;
 
@@ -19,6 +15,10 @@ import com.linkly.domain.model.ClickEvent;
 import com.linkly.domain.model.ShortUrl;
 import com.linkly.domain.port.ClickEventRepository;
 import com.linkly.domain.port.UrlRepository;
+
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -62,9 +62,33 @@ class StatsControllerTest {
                 .andExpect(jsonPath("$.topBrowsers[0].value").value("Chrome"));
     }
 
+    @Test
+    void returnsStatsWithinAnExplicitDateRange() throws Exception {
+        String shortCode = createShortUrl();
+        clickEventRepository.save(rawClick(shortCode));
+        Instant from = Instant.now().minusSeconds(3600);
+        Instant to = Instant.now().plusSeconds(3600);
+
+        mockMvc.perform(get("/api/v1/urls/{code}/stats", shortCode)
+                        .param("groupBy", "day")
+                        .param("from", from.toString())
+                        .param("to", to.toString()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.series[0].count").value(1));
+    }
+
     private ClickEvent rawClick(String shortCode) {
         return new ClickEvent(
-                shortCode, Instant.now(), "203.0.113.1", "test-agent", null, "Chrome", "Windows", "Desktop", "CO", "Bogota");
+                shortCode,
+                Instant.now(),
+                "203.0.113.1",
+                "test-agent",
+                null,
+                "Chrome",
+                "Windows",
+                "Desktop",
+                "CO",
+                "Bogota");
     }
 
     private String createShortUrl() {

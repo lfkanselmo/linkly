@@ -8,5 +8,4 @@ import jakarta.validation.constraints.Pattern;
 public record ShortenRequest(
         @NotBlank String originalUrl,
         @Pattern(regexp = "^[A-Za-z0-9]{3,20}$") String customCode,
-        Instant expiresAt) {
-}
+        Instant expiresAt) {}
