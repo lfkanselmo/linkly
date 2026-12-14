@@ -1,4 +1,4 @@
-.PHONY: test test-api test-web lint verify
+.PHONY: test test-api test-web lint format verify
 
 test: test-api test-web
 
@@ -9,7 +9,11 @@ test-web:
 	cd web && npm test -- --no-watch
 
 lint:
+	cd api && ./mvnw -B -q spotless:check
 	cd web && npm run lint
+
+format:
+	cd api && ./mvnw -B -q spotless:apply
 
 verify: lint test
 	cd web && npm run build

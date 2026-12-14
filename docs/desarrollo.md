@@ -12,9 +12,10 @@ Desde la raíz del repositorio:
 
 - Comando de pruebas: `make test`
 - Comando de lint: `make lint`
+- Comando de formato: `make format`
 - Comando de verificación: `make verify`
 
-`make test` ejecuta `./mvnw verify` en `api/` (unitarias, integración y arquitectura) y Vitest en `web/`. `make verify` añade el lint de `web/` y su compilación de producción.
+`make test` ejecuta `./mvnw verify` en `api/` (formato con Spotless, compilación con `-Xlint:all -Werror`, pruebas unitarias, de integración y de arquitectura y cobertura con JaCoCo) y Vitest en `web/`. `make verify` añade el lint de `web/` y su compilación de producción. En `api/`, el formato es Palantir Java Format y `make format` lo aplica.
 
 `web/` ejecuta sus pruebas con `NODE_OPTIONS=--no-experimental-webstorage`: desde Node 25, el `localStorage` propio de Node tapa el de jsdom y queda sin definir.
 
@@ -33,7 +34,8 @@ Imágenes Docker: `api/docker/Dockerfile` y `web/docker/Dockerfile` (Nginx; la U
 ## Cobertura
 
 - Umbral: 100 % de líneas, ramas, funciones y sentencias en `api/` y `web/`, medido por el comando de pruebas.
-- Estado: pendiente de activar; el código viene de dos repositorios anteriores sin umbral y se lleva al 100 % en ramas propias antes de la primera versión.
+- `api/`: JaCoCo (`jacoco:check` en `verify`) exige el 100 % de instrucciones, ramas, líneas y métodos. Exclusión: `LinklyApplication`, solo el arranque de Spring sin lógica.
+- `web/`: pendiente de activar; se lleva al 100 % en su propia rama antes de la primera versión.
 
 ## Ramas y entornos
 
