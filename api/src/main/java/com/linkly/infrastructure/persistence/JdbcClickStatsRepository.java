@@ -23,9 +23,8 @@ class JdbcClickStatsRepository implements ClickStatsRepository {
 
     @Override
     public long countByShortCode(String shortCode) {
-        Long count = jdbcTemplate.queryForObject(
+        return jdbcTemplate.queryForObject(
                 "SELECT count(*) FROM click_events WHERE short_code = ?", Long.class, shortCode);
-        return count == null ? 0 : count;
     }
 
     @Override
