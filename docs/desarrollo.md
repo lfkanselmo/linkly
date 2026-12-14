@@ -15,7 +15,7 @@ Desde la raíz del repositorio:
 - Comando de formato: `make format`
 - Comando de verificación: `make verify`
 
-`make test` ejecuta `./mvnw verify` en `api/` (formato con Spotless, compilación con `-Xlint:all,-serial,-classfile -Werror`, pruebas unitarias, de integración y de arquitectura y cobertura con JaCoCo) y Vitest en `web/`. `make verify` añade el lint de `web/` y su compilación de producción. En `api/`, el formato es Palantir Java Format y `make format` lo aplica; las dos categorías de lint excluidas (`serial` y `classfile`) se justifican en el `pom.xml`.
+`make test` ejecuta `./mvnw verify` en `api/` (formato con Spotless, compilación con `-Xlint:all,-serial,-classfile -Werror`, pruebas unitarias, de integración y de arquitectura y cobertura con JaCoCo) y Vitest en `web/`. `make verify` añade el lint de `web/` y su compilación de producción. En `api/`, el formato es Palantir Java Format y en `web/`, Prettier (`npm run lint` también lo comprueba); `make format` aplica los dos. Las dos categorías de lint excluidas (`serial` y `classfile`) se justifican en el `pom.xml`.
 
 `web/` ejecuta sus pruebas con `NODE_OPTIONS=--no-experimental-webstorage`: desde Node 25, el `localStorage` propio de Node tapa el de jsdom y queda sin definir.
 
@@ -35,7 +35,7 @@ Imágenes Docker: `api/docker/Dockerfile` y `web/docker/Dockerfile` (Nginx; la U
 
 - Umbral: 100 % de líneas, ramas, funciones y sentencias en `api/` y `web/`, medido por el comando de pruebas.
 - `api/`: JaCoCo (`jacoco:check` en `verify`) exige el 100 % de instrucciones, ramas, líneas y métodos. Exclusión: `LinklyApplication`, solo el arranque de Spring sin lógica.
-- `web/`: pendiente de activar; se lleva al 100 % en su propia rama antes de la primera versión.
+- `web/`: Vitest con `@vitest/coverage-v8` y `coverageThresholds` al 100 % en `angular.json`. Exclusiones: `src/main.ts` y `src/app/app.config.ts` (arranque y registro de proveedores, sin lógica), `src/environments/**` (configuración) y `src/test-setup.ts` (preparación de las pruebas).
 
 ## Ramas y entornos
 

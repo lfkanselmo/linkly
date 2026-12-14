@@ -14,6 +14,7 @@ lint:
 
 format:
 	cd api && ./mvnw -B -q spotless:apply
+	cd web && npm run format
 
 verify: lint test
 	cd web && npm run build
