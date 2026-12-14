@@ -1,11 +1,5 @@
 package com.linkly.infrastructure.event;
 
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.mockito.ArgumentMatchers.anyString;
-import static org.mockito.Mockito.when;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
-
 import java.time.Duration;
 import java.time.Instant;
 import java.util.UUID;
@@ -24,6 +18,12 @@ import com.linkly.domain.model.GeoLocation;
 import com.linkly.domain.model.ShortUrl;
 import com.linkly.domain.port.GeoLocator;
 import com.linkly.domain.port.UrlRepository;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.Mockito.when;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @SpringBootTest
 @AutoConfigureMockMvc

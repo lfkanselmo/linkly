@@ -16,7 +16,9 @@ class WebConfig implements WebMvcConfigurer {
     private final List<String> allowedOrigins;
     private final RateLimitInterceptor rateLimitInterceptor;
 
-    WebConfig(@Value("${linkly.cors.allowed-origins}") List<String> allowedOrigins, RateLimitInterceptor rateLimitInterceptor) {
+    WebConfig(
+            @Value("${linkly.cors.allowed-origins}") List<String> allowedOrigins,
+            RateLimitInterceptor rateLimitInterceptor) {
         this.allowedOrigins = allowedOrigins;
         this.rateLimitInterceptor = rateLimitInterceptor;
     }

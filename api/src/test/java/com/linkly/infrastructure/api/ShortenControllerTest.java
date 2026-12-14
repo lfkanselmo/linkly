@@ -1,16 +1,11 @@
 package com.linkly.infrastructure.api;
 
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
-
 import java.util.UUID;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
@@ -20,6 +15,11 @@ import com.linkly.TestcontainersConfiguration;
 import com.linkly.application.dto.ShortenResponse;
 
 import tools.jackson.databind.json.JsonMapper;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -49,8 +49,8 @@ class ShortenControllerTest {
     void honoursCustomCode() throws Exception {
         String customCode = "custom" + UUID.randomUUID().toString().substring(0, 6);
 
-        mockMvc.perform(shortenRequest(
-                        "{\"originalUrl\": \"https://example.com/custom\", \"customCode\": \"%s\"}".formatted(customCode)))
+        mockMvc.perform(shortenRequest("{\"originalUrl\": \"https://example.com/custom\", \"customCode\": \"%s\"}"
+                        .formatted(customCode)))
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.shortCode").value(customCode));
     }
@@ -61,8 +61,8 @@ class ShortenControllerTest {
         mockMvc.perform(shortenRequest(
                 "{\"originalUrl\": \"https://example.com/first\", \"customCode\": \"%s\"}".formatted(customCode)));
 
-        mockMvc.perform(shortenRequest(
-                        "{\"originalUrl\": \"https://example.com/second\", \"customCode\": \"%s\"}".formatted(customCode)))
+        mockMvc.perform(shortenRequest("{\"originalUrl\": \"https://example.com/second\", \"customCode\": \"%s\"}"
+                        .formatted(customCode)))
                 .andExpect(status().isConflict());
     }
 
@@ -80,7 +80,8 @@ class ShortenControllerTest {
 
     @Test
     void rejectsReservedCustomCode() throws Exception {
-        mockMvc.perform(shortenRequest("{\"originalUrl\": \"https://example.com/reserved\", \"customCode\": \"actuator\"}"))
+        mockMvc.perform(shortenRequest(
+                        "{\"originalUrl\": \"https://example.com/reserved\", \"customCode\": \"actuator\"}"))
                 .andExpect(status().isBadRequest());
     }
 
@@ -90,7 +91,6 @@ class ShortenControllerTest {
 
     @Test
     void rejectsARequestWithoutOriginalUrl() throws Exception {
-        mockMvc.perform(shortenRequest("{\"customCode\": \"sinUrl1\"}"))
-                .andExpect(status().isBadRequest());
+        mockMvc.perform(shortenRequest("{\"customCode\": \"sinUrl1\"}")).andExpect(status().isBadRequest());
     }
 }

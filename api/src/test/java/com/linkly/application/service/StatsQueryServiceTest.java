@@ -1,12 +1,5 @@
 package com.linkly.application.service;
 
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
-import static org.mockito.ArgumentMatchers.anyInt;
-import static org.mockito.ArgumentMatchers.anyString;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.when;
-
 import java.time.Instant;
 import java.util.Optional;
 
@@ -17,6 +10,13 @@ import com.linkly.domain.model.ShortUrl;
 import com.linkly.domain.model.StatsPeriod;
 import com.linkly.domain.port.ClickStatsRepository;
 import com.linkly.domain.port.UrlRepository;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.mockito.ArgumentMatchers.anyInt;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
 
 class StatsQueryServiceTest {
 

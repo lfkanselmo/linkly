@@ -1,9 +1,5 @@
 package com.linkly.infrastructure.api;
 
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
-
 import java.time.Instant;
 import java.util.UUID;
 
@@ -19,6 +15,10 @@ import com.linkly.domain.model.ClickEvent;
 import com.linkly.domain.model.ShortUrl;
 import com.linkly.domain.port.ClickEventRepository;
 import com.linkly.domain.port.UrlRepository;
+
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -64,7 +64,16 @@ class StatsControllerTest {
 
     private ClickEvent rawClick(String shortCode) {
         return new ClickEvent(
-                shortCode, Instant.now(), "203.0.113.1", "test-agent", null, "Chrome", "Windows", "Desktop", "CO", "Bogota");
+                shortCode,
+                Instant.now(),
+                "203.0.113.1",
+                "test-agent",
+                null,
+                "Chrome",
+                "Windows",
+                "Desktop",
+                "CO",
+                "Bogota");
     }
 
     private String createShortUrl() {

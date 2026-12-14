@@ -24,8 +24,8 @@ public class RedirectService {
     }
 
     public URI resolve(String shortCode, String ipAddress, String userAgent, String referer) {
-        ShortUrl shortUrl = urlRepository.findByShortCode(shortCode)
-                .orElseThrow(() -> new LinkNotFoundException(shortCode));
+        ShortUrl shortUrl =
+                urlRepository.findByShortCode(shortCode).orElseThrow(() -> new LinkNotFoundException(shortCode));
         if (shortUrl.isExpired(Instant.now())) {
             throw new LinkExpiredException(shortCode);
         }

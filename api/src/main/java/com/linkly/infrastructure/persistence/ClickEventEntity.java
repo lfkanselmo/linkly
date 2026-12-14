@@ -47,8 +47,7 @@ class ClickEventEntity {
     @Column(name = "city")
     private String city;
 
-    protected ClickEventEntity() {
-    }
+    protected ClickEventEntity() {}
 
     ClickEventEntity(
             String shortCode,

@@ -1,10 +1,6 @@
 package com.linkly.infrastructure.metrics;
 
-import static org.assertj.core.api.Assertions.assertThat;
-
 import java.util.UUID;
-
-import io.micrometer.core.instrument.MeterRegistry;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -14,6 +10,10 @@ import org.springframework.context.annotation.Import;
 import com.linkly.TestcontainersConfiguration;
 import com.linkly.application.dto.ShortenRequest;
 import com.linkly.application.service.UrlCommandService;
+
+import io.micrometer.core.instrument.MeterRegistry;
+
+import static org.assertj.core.api.Assertions.assertThat;
 
 @SpringBootTest
 @Import(TestcontainersConfiguration.class)
@@ -32,6 +32,7 @@ class MetricsLoggingAspectTest {
         var timers = meterRegistry.get("linkly.service.execution").timers();
 
         assertThat(timers).isNotEmpty();
-        assertThat(timers).allSatisfy(timer -> assertThat(timer.getId().getTag("method")).isNotBlank());
+        assertThat(timers)
+                .allSatisfy(timer -> assertThat(timer.getId().getTag("method")).isNotBlank());
     }
 }

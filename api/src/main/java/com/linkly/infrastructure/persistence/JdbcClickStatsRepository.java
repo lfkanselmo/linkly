@@ -34,7 +34,10 @@ class JdbcClickStatsRepository implements ClickStatsRepository {
         return jdbcTemplate.query(
                 sql,
                 (rs, rowNum) -> new ClickCountByPeriod(rs.getTimestamp("bucket").toInstant(), rs.getLong("total")),
-                sqlUnit(period), shortCode, Timestamp.from(from), Timestamp.from(to));
+                sqlUnit(period),
+                shortCode,
+                Timestamp.from(from),
+                Timestamp.from(to));
     }
 
     @Override

@@ -1,7 +1,5 @@
 package com.linkly.infrastructure.generator;
 
-import static org.assertj.core.api.Assertions.assertThat;
-
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.Callable;
@@ -18,6 +16,8 @@ import org.springframework.context.annotation.Import;
 
 import com.linkly.TestcontainersConfiguration;
 import com.linkly.domain.port.ShortCodeGenerator;
+
+import static org.assertj.core.api.Assertions.assertThat;
 
 @SpringBootTest
 @Import(TestcontainersConfiguration.class)

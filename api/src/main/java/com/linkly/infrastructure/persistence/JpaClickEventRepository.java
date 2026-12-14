@@ -17,8 +17,16 @@ class JpaClickEventRepository implements ClickEventRepository {
     @Override
     public ClickEvent save(ClickEvent event) {
         ClickEventEntity entity = new ClickEventEntity(
-                event.shortCode(), event.occurredAt(), event.ipAddress(), event.userAgent(), event.referer(),
-                event.browser(), event.operatingSystem(), event.deviceType(), event.country(), event.city());
+                event.shortCode(),
+                event.occurredAt(),
+                event.ipAddress(),
+                event.userAgent(),
+                event.referer(),
+                event.browser(),
+                event.operatingSystem(),
+                event.deviceType(),
+                event.country(),
+                event.city());
         jpaRepository.save(entity);
         return event;
     }
