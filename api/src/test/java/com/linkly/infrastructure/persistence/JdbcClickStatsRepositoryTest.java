@@ -79,6 +79,30 @@ class JdbcClickStatsRepositoryTest {
         assertThat(clickStatsRepository.topReferrers(shortCode, 5)).hasSize(1);
     }
 
+    @Test
+    void groupsClicksByWeek() {
+        String shortCode = createShortUrl();
+        saveClick(shortCode, "Chrome", "Windows", "CO", null);
+        Instant now = Instant.now();
+
+        List<ClickCountByPeriod> series = clickStatsRepository.countByPeriod(
+                shortCode, now.minus(1, ChronoUnit.DAYS), now.plus(1, ChronoUnit.DAYS), StatsPeriod.WEEK);
+
+        assertThat(series).singleElement().extracting(ClickCountByPeriod::count).isEqualTo(1L);
+    }
+
+    @Test
+    void groupsClicksByMonth() {
+        String shortCode = createShortUrl();
+        saveClick(shortCode, "Chrome", "Windows", "CO", null);
+        Instant now = Instant.now();
+
+        List<ClickCountByPeriod> series = clickStatsRepository.countByPeriod(
+                shortCode, now.minus(1, ChronoUnit.DAYS), now.plus(1, ChronoUnit.DAYS), StatsPeriod.MONTH);
+
+        assertThat(series).singleElement().extracting(ClickCountByPeriod::count).isEqualTo(1L);
+    }
+
     private void saveClick(String shortCode, String browser, String os, String country, String referer) {
         clickEventRepository.save(new ClickEvent(
                 shortCode,
@@ -97,29 +121,5 @@ class JdbcClickStatsRepositoryTest {
         String shortCode = "s" + UUID.randomUUID().toString().replace("-", "").substring(0, 8);
         urlRepository.save(new ShortUrl(0, shortCode, "https://example.com", Instant.now(), null));
         return shortCode;
-    }
-
-    @Test
-    void groupsClicksByWeek() {
-        assertThat(seriesForSingleClick(StatsPeriod.WEEK))
-                .singleElement()
-                .extracting(ClickCountByPeriod::count)
-                .isEqualTo(1L);
-    }
-
-    @Test
-    void groupsClicksByMonth() {
-        assertThat(seriesForSingleClick(StatsPeriod.MONTH))
-                .singleElement()
-                .extracting(ClickCountByPeriod::count)
-                .isEqualTo(1L);
-    }
-
-    private List<ClickCountByPeriod> seriesForSingleClick(StatsPeriod period) {
-        String shortCode = createShortUrl();
-        Instant now = Instant.now();
-        saveClick(shortCode, "Chrome", "Windows", "CO", null);
-        return clickStatsRepository.countByPeriod(
-                shortCode, now.minus(1, ChronoUnit.DAYS), now.plus(1, ChronoUnit.DAYS), period);
     }
 }

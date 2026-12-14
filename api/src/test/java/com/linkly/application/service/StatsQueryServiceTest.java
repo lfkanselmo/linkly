@@ -2,6 +2,7 @@ package com.linkly.application.service;
 
 import java.time.Instant;
 import java.util.Optional;
+import java.util.concurrent.CountDownLatch;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
@@ -45,6 +46,11 @@ class StatsQueryServiceTest {
     @Test
     void keepsTheInterruptFlagWhenInterruptedWhileWaiting() {
         givenAnExistingShortUrl();
+        CountDownLatch neverReleased = new CountDownLatch(1);
+        when(clickStatsRepository.countByShortCode(SHORT_CODE)).thenAnswer(invocation -> {
+            neverReleased.await();
+            return 0L;
+        });
         Thread.currentThread().interrupt();
 
         assertThatThrownBy(() -> service.stats(SHORT_CODE, Instant.EPOCH, Instant.now(), StatsPeriod.DAY))
