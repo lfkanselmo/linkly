@@ -10,7 +10,7 @@
 	</parent>
 	<groupId>com.linkly</groupId>
 	<artifactId>linkly-api</artifactId>
-	<version>0.0.1-SNAPSHOT</version>
+	<version>0.1.0</version>
 	<name>linkly-api</name>
 	<description>Acortador de URLs con analitica de clics en tiempo real</description>
 	<url/>
