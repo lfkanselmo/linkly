@@ -42,6 +42,8 @@ describe('Shorten', () => {
 
   afterEach(() => {
     httpMock.verify();
+    vi.useRealTimers();
+    vi.restoreAllMocks();
   });
 
   it('shows the shortened link after a successful submit', () => {
@@ -109,7 +111,6 @@ describe('Shorten', () => {
       expiresAt: '2020-06-08T12:00:00.000Z',
     });
     req.flush(RESPONSE);
-    vi.useRealTimers();
   });
 
   it('shows a generic message when the error has no readable text', () => {
@@ -126,13 +127,15 @@ describe('Shorten', () => {
 
   describe('copying the short link', () => {
     afterEach(() => {
-      vi.useRealTimers();
       Reflect.deleteProperty(navigator, 'clipboard');
     });
 
     function givenClipboard(writeText: () => Promise<void>): ReturnType<typeof vi.fn> {
       const spy = vi.fn(writeText);
-      Object.defineProperty(navigator, 'clipboard', { value: { writeText: spy }, configurable: true });
+      Object.defineProperty(navigator, 'clipboard', {
+        value: { writeText: spy },
+        configurable: true,
+      });
       return spy;
     }
 
@@ -151,22 +154,29 @@ describe('Shorten', () => {
     });
 
     it('does not confirm when the browser rejects the copy', async () => {
-      givenClipboard(() => Promise.reject(new Error('denied')));
+      const writeText = givenClipboard(() => Promise.reject(new Error('denied')));
       component['result'].set(RESPONSE);
 
       component.copyLink();
       await Promise.resolve();
 
+      expect(writeText).toHaveBeenCalledWith(RESPONSE.shortUrl);
       expect(component['copied']()).toBe(false);
     });
 
-    it('does nothing without a clipboard or without a result', () => {
+    it('does nothing without a clipboard', () => {
       component['result'].set(RESPONSE);
-      expect(() => component.copyLink()).not.toThrow();
 
-      const writeText = givenClipboard(() => Promise.resolve());
-      component['result'].set(null);
       component.copyLink();
+
+      expect(component['copied']()).toBe(false);
+    });
+
+    it('does nothing without a result', () => {
+      const writeText = givenClipboard(() => Promise.resolve());
+
+      component.copyLink();
+
       expect(writeText).not.toHaveBeenCalled();
     });
   });
@@ -187,6 +197,20 @@ describe('Shorten', () => {
     expect(component['error']()).toBeNull();
   });
 
+  it('draws the QR code of the short link', async () => {
+    const toCanvas = vi.spyOn(QRCode, 'toCanvas').mockResolvedValue(undefined);
+
+    component['result'].set(RESPONSE);
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    expect(toCanvas).toHaveBeenCalledWith(
+      fixture.nativeElement.querySelector('[data-qr]'),
+      RESPONSE.shortUrl,
+      expect.anything(),
+    );
+  });
+
   it('keeps the result visible when the QR code cannot be drawn', async () => {
     const toCanvas = vi.spyOn(QRCode, 'toCanvas').mockRejectedValue(new Error('sin canvas'));
 
@@ -196,6 +220,5 @@ describe('Shorten', () => {
 
     expect(toCanvas).toHaveBeenCalled();
     expect(fixture.nativeElement.querySelector('.result__link')?.textContent).toContain('aB3xQ');
-    vi.restoreAllMocks();
   });
 });

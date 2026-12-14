@@ -8,7 +8,9 @@ describe('API_BASE_URL', () => {
   });
 
   it('returns a configured URL unchanged', () => {
-    expect(resolveApiBaseUrl('https://api.linkly.dev/api/v1')).toBe('https://api.linkly.dev/api/v1');
+    expect(resolveApiBaseUrl('https://api.linkly.dev/api/v1')).toBe(
+      'https://api.linkly.dev/api/v1',
+    );
   });
 
   it('fails loudly when the build placeholder was never substituted', () => {

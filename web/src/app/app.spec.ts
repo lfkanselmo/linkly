@@ -4,6 +4,11 @@ import { TestBed } from '@angular/core/testing';
 import { App } from './app';
 
 describe('App', () => {
+  afterEach(() => {
+    localStorage.removeItem('linkly.theme');
+    document.documentElement.removeAttribute('data-theme');
+  });
+
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [App],
@@ -24,17 +29,18 @@ describe('App', () => {
     expect(compiled.querySelector('.shell__brand')?.textContent).toContain('Linkly');
   });
 
-  it('toggles between the dark and light themes', () => {
+  it.each([
+    { from: 'light', expectedDark: true },
+    { from: 'dark', expectedDark: false },
+  ] as const)('switches from the $from theme with the toggle', ({ from, expectedDark }) => {
     const theme = TestBed.inject(ThemeService);
-    theme.setChoice('light');
+    theme.setChoice(from);
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
     const toggle = fixture.nativeElement.querySelector('app-button') as HTMLElement;
 
     toggle.click();
-    expect(theme.isDark()).toBe(true);
 
-    toggle.click();
-    expect(theme.isDark()).toBe(false);
+    expect(theme.isDark()).toBe(expectedDark);
   });
 });

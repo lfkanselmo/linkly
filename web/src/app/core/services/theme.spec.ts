@@ -65,15 +65,23 @@ describe('ThemeService', () => {
     expect(theme.isDark()).toBe(false);
   });
 
-  it('persists an explicit choice and forgets it when going back to the system', () => {
+  it('persists an explicit choice', () => {
     stubColorScheme(false);
     const theme = TestBed.inject(ThemeService);
 
     theme.setChoice('dark');
+
     expect(localStorage.getItem(STORAGE_KEY)).toBe('dark');
     expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
+  });
+
+  it('forgets the stored choice when going back to the system', () => {
+    stubColorScheme(false);
+    const theme = TestBed.inject(ThemeService);
+    theme.setChoice('dark');
 
     theme.setChoice('system');
+
     expect(localStorage.getItem(STORAGE_KEY)).toBeNull();
     expect(document.documentElement.hasAttribute('data-theme')).toBe(false);
   });
