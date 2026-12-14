@@ -3,7 +3,13 @@ import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 
 import { API_BASE_URL } from '../config/api-config';
-import { ShortenRequest, ShortenResponse, StatsPeriod, StatsResponse, UrlMetadataResponse } from '../models/url';
+import {
+  ShortenRequest,
+  ShortenResponse,
+  StatsPeriod,
+  StatsResponse,
+  UrlMetadataResponse,
+} from '../models/url';
 
 @Injectable({ providedIn: 'root' })
 export class UrlService {

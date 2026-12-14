@@ -41,7 +41,9 @@ export class Shorten {
       const response = this.result();
       const canvas = this.qrCanvas()?.nativeElement;
       if (response && canvas) {
-        QRCode.toCanvas(canvas, response.shortUrl, { width: 148, margin: 1 }).catch(() => undefined);
+        QRCode.toCanvas(canvas, response.shortUrl, { width: 148, margin: 1 }).catch(
+          () => undefined,
+        );
       }
     });
   }
@@ -56,10 +58,13 @@ export class Shorten {
     if (!response || !navigator.clipboard) {
       return;
     }
-    navigator.clipboard.writeText(response.shortUrl).then(() => {
-      this.copied.set(true);
-      setTimeout(() => this.copied.set(false), 1800);
-    }, () => undefined);
+    navigator.clipboard.writeText(response.shortUrl).then(
+      () => {
+        this.copied.set(true);
+        setTimeout(() => this.copied.set(false), 1800);
+      },
+      () => undefined,
+    );
   }
 
   reset(): void {
@@ -90,7 +95,9 @@ export class Shorten {
         },
         error: (httpError) => {
           this.loading.set(false);
-          this.error.set(typeof httpError.error === 'string' ? httpError.error : 'No se pudo acortar el link.');
+          this.error.set(
+            typeof httpError.error === 'string' ? httpError.error : 'No se pudo acortar el link.',
+          );
         },
       });
   }

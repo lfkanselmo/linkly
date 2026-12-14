@@ -26,11 +26,11 @@ export class MyLinks implements OnInit {
       this.loading.set(false);
       return;
     }
-    forkJoin(codes.map((code) => this.urlService.getMetadata(code).pipe(catchError(() => of(null))))).subscribe(
-      (results) => {
-        this.links.set(results.filter((result): result is UrlMetadataResponse => result !== null));
-        this.loading.set(false);
-      },
-    );
+    forkJoin(
+      codes.map((code) => this.urlService.getMetadata(code).pipe(catchError(() => of(null)))),
+    ).subscribe((results) => {
+      this.links.set(results.filter((result): result is UrlMetadataResponse => result !== null));
+      this.loading.set(false);
+    });
   }
 }

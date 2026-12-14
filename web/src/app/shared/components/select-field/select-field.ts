@@ -22,7 +22,9 @@ export class SelectField {
   readonly isOpen = signal(false);
 
   get selectedLabel(): string {
-    return this.options().find((option) => option.value === this.value())?.label ?? this.placeholder();
+    return (
+      this.options().find((option) => option.value === this.value())?.label ?? this.placeholder()
+    );
   }
 
   toggle(): void {

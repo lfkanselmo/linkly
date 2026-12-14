@@ -9,10 +9,14 @@
       <div class="result">
         <canvas #qrCanvas class="result__qr"></canvas>
         <div class="result__info">
-          <a class="result__link" [href]="response.shortUrl" target="_blank" rel="noopener">{{ response.shortUrl }}</a>
+          <a class="result__link" [href]="response.shortUrl" target="_blank" rel="noopener">{{
+            response.shortUrl
+          }}</a>
           <p class="result__original">{{ response.originalUrl }}</p>
           <div class="result__actions">
-            <app-button variant="secondary" (click)="copyLink()">{{ copied() ? '¡Copiado!' : 'Copiar' }}</app-button>
+            <app-button variant="secondary" (click)="copyLink()">{{
+              copied() ? '¡Copiado!' : 'Copiar'
+            }}</app-button>
             <app-button variant="ghost" (click)="reset()">Acortar otro</app-button>
           </div>
         </div>
@@ -28,7 +32,11 @@
           [(value)]="originalUrl"
         />
         <div class="shorten-form__row">
-          <app-input-field label="Alias personalizado (opcional)" placeholder="mi-alias" [(value)]="customCode" />
+          <app-input-field
+            label="Alias personalizado (opcional)"
+            placeholder="mi-alias"
+            [(value)]="customCode"
+          />
           <app-select-field label="Expira" [options]="expirationOptions" [(value)]="expiration" />
         </div>
         @if (error(); as message) {

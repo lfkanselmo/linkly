@@ -66,7 +66,10 @@ describe('Shorten', () => {
     submitForm(fixture);
 
     const req = httpMock.expectOne('http://localhost:8080/api/v1/urls');
-    req.flush('originalUrl must not point back to Linkly', { status: 400, statusText: 'Bad Request' });
+    req.flush('originalUrl must not point back to Linkly', {
+      status: 400,
+      statusText: 'Bad Request',
+    });
     fixture.detectChanges();
 
     const error = fixture.nativeElement.querySelector('.shorten-form__error');

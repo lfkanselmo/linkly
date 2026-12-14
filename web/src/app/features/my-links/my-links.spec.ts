@@ -51,8 +51,8 @@ describe('MyLinks', () => {
     });
     fixture.detectChanges();
 
-    const codes = Array.from(fixture.nativeElement.querySelectorAll('.link-row__code')).map((element) =>
-      (element as HTMLElement).textContent?.trim(),
+    const codes = Array.from(fixture.nativeElement.querySelectorAll('.link-row__code')).map(
+      (element) => (element as HTMLElement).textContent?.trim(),
     );
     expect(codes).toEqual(['aB3xQ']);
   });

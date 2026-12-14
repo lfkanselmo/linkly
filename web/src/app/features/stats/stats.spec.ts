@@ -63,10 +63,12 @@ describe('Stats', () => {
       status: 404,
       statusText: 'Not Found',
     });
-    httpMock.expectOne('http://localhost:8080/api/v1/urls/missing/stats?groupBy=day').flush('not found', {
-      status: 404,
-      statusText: 'Not Found',
-    });
+    httpMock
+      .expectOne('http://localhost:8080/api/v1/urls/missing/stats?groupBy=day')
+      .flush('not found', {
+        status: 404,
+        statusText: 'Not Found',
+      });
     fixture.detectChanges();
 
     expect(fixture.nativeElement.querySelector('.empty')?.textContent).toContain('No encontramos');
