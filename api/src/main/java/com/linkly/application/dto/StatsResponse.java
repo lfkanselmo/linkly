@@ -11,5 +11,4 @@ public record StatsResponse(
         List<TopValue> topBrowsers,
         List<TopValue> topOperatingSystems,
         List<TopValue> topCountries,
-        List<TopValue> topReferrers) {
-}
+        List<TopValue> topReferrers) {}

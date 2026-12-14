@@ -29,8 +29,7 @@ class ShortUrlEntity {
     @Column(name = "expires_at")
     private Instant expiresAt;
 
-    protected ShortUrlEntity() {
-    }
+    protected ShortUrlEntity() {}
 
     ShortUrlEntity(String shortCode, String originalUrl, Instant createdAt, Instant expiresAt) {
         this.shortCode = shortCode;

@@ -2,7 +2,12 @@
   @if (label()) {
     <span class="select__label">{{ label() }}</span>
   }
-  <button type="button" class="select__trigger" [class.select__trigger--open]="isOpen()" (click)="toggle()">
+  <button
+    type="button"
+    class="select__trigger"
+    [class.select__trigger--open]="isOpen()"
+    (click)="toggle()"
+  >
     <span>{{ selectedLabel }}</span>
     <svg class="select__chevron" viewBox="0 0 12 12" fill="none">
       <path

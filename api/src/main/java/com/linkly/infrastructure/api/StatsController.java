@@ -1,5 +1,6 @@
 package com.linkly.infrastructure.api;
 
+import java.time.Clock;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 
@@ -22,9 +23,11 @@ class StatsController {
     private static final int DEFAULT_WINDOW_DAYS = 30;
 
     private final StatsQueryService statsQueryService;
+    private final Clock clock;
 
-    StatsController(StatsQueryService statsQueryService) {
+    StatsController(StatsQueryService statsQueryService, Clock clock) {
         this.statsQueryService = statsQueryService;
+        this.clock = clock;
     }
 
     @GetMapping("/{code}")
@@ -38,7 +41,7 @@ class StatsController {
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) Instant from,
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) Instant to,
             @RequestParam(name = "groupBy", defaultValue = "DAY") StatsPeriod period) {
-        Instant effectiveTo = to != null ? to : Instant.now();
+        Instant effectiveTo = to != null ? to : Instant.now(clock);
         Instant effectiveFrom = from != null ? from : effectiveTo.minus(DEFAULT_WINDOW_DAYS, ChronoUnit.DAYS);
         return statsQueryService.stats(code, effectiveFrom, effectiveTo, period);
     }

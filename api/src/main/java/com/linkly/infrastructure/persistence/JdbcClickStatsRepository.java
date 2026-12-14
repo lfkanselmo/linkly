@@ -23,9 +23,8 @@ class JdbcClickStatsRepository implements ClickStatsRepository {
 
     @Override
     public long countByShortCode(String shortCode) {
-        Long count = jdbcTemplate.queryForObject(
+        return jdbcTemplate.queryForObject(
                 "SELECT count(*) FROM click_events WHERE short_code = ?", Long.class, shortCode);
-        return count == null ? 0 : count;
     }
 
     @Override
@@ -35,7 +34,10 @@ class JdbcClickStatsRepository implements ClickStatsRepository {
         return jdbcTemplate.query(
                 sql,
                 (rs, rowNum) -> new ClickCountByPeriod(rs.getTimestamp("bucket").toInstant(), rs.getLong("total")),
-                sqlUnit(period), shortCode, Timestamp.from(from), Timestamp.from(to));
+                sqlUnit(period),
+                shortCode,
+                Timestamp.from(from),
+                Timestamp.from(to));
     }
 
     @Override

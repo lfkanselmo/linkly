@@ -1,7 +1,5 @@
 package com.linkly.infrastructure.cache;
 
-import static org.assertj.core.api.Assertions.assertThat;
-
 import java.time.Instant;
 import java.util.UUID;
 
@@ -14,6 +12,8 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import com.linkly.TestcontainersConfiguration;
 import com.linkly.domain.model.ShortUrl;
 import com.linkly.domain.port.UrlRepository;
+
+import static org.assertj.core.api.Assertions.assertThat;
 
 @SpringBootTest
 @Import(TestcontainersConfiguration.class)

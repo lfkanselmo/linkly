@@ -47,8 +47,7 @@ class ClickEventEntity {
     @Column(name = "city")
     private String city;
 
-    protected ClickEventEntity() {
-    }
+    protected ClickEventEntity() {}
 
     ClickEventEntity(
             String shortCode,
@@ -71,45 +70,5 @@ class ClickEventEntity {
         this.deviceType = deviceType;
         this.country = country;
         this.city = city;
-    }
-
-    String getShortCode() {
-        return shortCode;
-    }
-
-    Instant getOccurredAt() {
-        return occurredAt;
-    }
-
-    String getIpAddress() {
-        return ipAddress;
-    }
-
-    String getUserAgent() {
-        return userAgent;
-    }
-
-    String getReferer() {
-        return referer;
-    }
-
-    String getBrowser() {
-        return browser;
-    }
-
-    String getOperatingSystem() {
-        return operatingSystem;
-    }
-
-    String getDeviceType() {
-        return deviceType;
-    }
-
-    String getCountry() {
-        return country;
-    }
-
-    String getCity() {
-        return city;
     }
 }

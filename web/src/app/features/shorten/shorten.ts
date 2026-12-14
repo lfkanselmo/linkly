@@ -1,4 +1,4 @@
-import { Component, ElementRef, effect, inject, signal, viewChild } from '@angular/core';
+import { Component, ElementRef, afterRenderEffect, inject, signal } from '@angular/core';
 import QRCode from 'qrcode';
 
 import { UrlService } from '../../core/services/url.service';
@@ -24,7 +24,7 @@ const EXPIRATION_OPTIONS: SelectOption[] = [
 })
 export class Shorten {
   private readonly urlService = inject(UrlService);
-  private readonly qrCanvas = viewChild<ElementRef<HTMLCanvasElement>>('qrCanvas');
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
 
   protected readonly expirationOptions = EXPIRATION_OPTIONS;
 
@@ -37,11 +37,13 @@ export class Shorten {
   protected readonly copied = signal(false);
 
   constructor() {
-    effect(() => {
+    afterRenderEffect(() => {
       const response = this.result();
-      const canvas = this.qrCanvas()?.nativeElement;
+      const canvas = this.host.nativeElement.querySelector<HTMLCanvasElement>('[data-qr]');
       if (response && canvas) {
-        QRCode.toCanvas(canvas, response.shortUrl, { width: 148, margin: 1 }).catch(() => undefined);
+        QRCode.toCanvas(canvas, response.shortUrl, { width: 148, margin: 1 }).catch(
+          () => undefined,
+        );
       }
     });
   }
@@ -56,10 +58,13 @@ export class Shorten {
     if (!response || !navigator.clipboard) {
       return;
     }
-    navigator.clipboard.writeText(response.shortUrl).then(() => {
-      this.copied.set(true);
-      setTimeout(() => this.copied.set(false), 1800);
-    }, () => undefined);
+    navigator.clipboard.writeText(response.shortUrl).then(
+      () => {
+        this.copied.set(true);
+        setTimeout(() => this.copied.set(false), 1800);
+      },
+      () => undefined,
+    );
   }
 
   reset(): void {
@@ -90,7 +95,9 @@ export class Shorten {
         },
         error: (httpError) => {
           this.loading.set(false);
-          this.error.set(typeof httpError.error === 'string' ? httpError.error : 'No se pudo acortar el link.');
+          this.error.set(
+            typeof httpError.error === 'string' ? httpError.error : 'No se pudo acortar el link.',
+          );
         },
       });
   }

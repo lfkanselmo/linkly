@@ -32,8 +32,6 @@ management:
 
 linkly:
   base-url: ${LINKLY_BASE_URL:http://localhost:8080}
-  geoip:
-    database-path: ${GEOIP_DB_PATH:./data/GeoLite2-City.mmdb}
   cors:
     allowed-origins: ${CORS_ORIGINS:http://localhost:4200}
   rate-limit:

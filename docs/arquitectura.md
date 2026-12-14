@@ -34,10 +34,12 @@ src/app/features/  acortar, mis enlaces (guardados en localStorage) y estadísti
 src/app/shared/    componentes base del sistema "Voltaje" (Button, Card, InputField, SelectField)
 ```
 
-Componentes standalone con Signals, sin NgRx ni Angular Material. La URL de la API se fija en tiempo de compilación (`src/environments`).
+Componentes standalone con Signals y la detección de cambios OnPush (la predeterminada desde Angular 22, que obliga a notificar los cambios de estado con signals), sin NgRx ni Angular Material. `HttpClient` usa `fetch`, el backend predeterminado. La URL de la API se fija en tiempo de compilación (`src/environments`).
 
 ## Convenciones propias
 
 - Código en inglés; textos de la interfaz y documentación en español.
 - Pruebas junto al código en `web/` (`*.spec.ts`); en `api/`, espejo de paquetes en `src/test/java`.
 - Las pruebas de integración de `api/` levantan su propio PostgreSQL con Testcontainers.
+- En `api/`, la hora actual sale siempre del `java.time.Clock` inyectado (`ClockConfig`), nunca de `Instant.now()` sin reloj; las pruebas usan `Clock.fixed`. `Clock` hace de puerto del reloj: es una abstracción estándar y sustituible, así que no se crea un puerto propio (YAGNI).
+- En `web/`, las pruebas sustituyen el reloj del navegador con `vi.setSystemTime` en lugar de inyectarlo, que es la vía estándar con Vitest.

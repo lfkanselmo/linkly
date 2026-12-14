@@ -3,7 +3,10 @@ import type { EChartsOption } from 'echarts';
 import { ClickCountByPeriod, TopValue } from '../../core/models/url';
 import { ChartColors } from '../../core/utils/chart-theme';
 
-export function seriesLineOptions(series: ClickCountByPeriod[], colors: ChartColors): EChartsOption {
+export function seriesLineOptions(
+  series: ClickCountByPeriod[],
+  colors: ChartColors,
+): EChartsOption {
   return {
     grid: { left: 8, right: 16, top: 16, bottom: 24, containLabel: true },
     tooltip: {

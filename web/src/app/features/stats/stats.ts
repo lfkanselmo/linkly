@@ -46,7 +46,9 @@ export class Stats {
     return readChartColors();
   });
 
-  protected readonly seriesOptions = computed(() => this.buildOptions((data) => seriesLineOptions(data.series, this.chartColors())));
+  protected readonly seriesOptions = computed(() =>
+    this.buildOptions((data) => seriesLineOptions(data.series, this.chartColors())),
+  );
   protected readonly browserOptions = computed(() =>
     this.buildOptions((data) => topValuesBarOptions(data.topBrowsers, this.chartColors())),
   );

@@ -1,4 +1,4 @@
-FROM node:24-alpine AS build
+FROM node:26-alpine AS build
 ARG API_BASE_URL=http://localhost:8080/api/v1
 WORKDIR /app
 COPY package*.json ./

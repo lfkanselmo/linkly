@@ -5,8 +5,7 @@ public final class Base62Codec {
     private static final String ALPHABET = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
     private static final int BASE = ALPHABET.length();
 
-    private Base62Codec() {
-    }
+    private Base62Codec() {}
 
     public static String encode(long value) {
         if (value < 0) {

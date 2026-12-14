@@ -12,9 +12,10 @@ Desde la raíz del repositorio:
 
 - Comando de pruebas: `make test`
 - Comando de lint: `make lint`
+- Comando de formato: `make format`
 - Comando de verificación: `make verify`
 
-`make test` ejecuta `./mvnw verify` en `api/` (unitarias, integración y arquitectura) y Vitest en `web/`. `make verify` añade el lint de `web/` y su compilación de producción.
+`make test` ejecuta `./mvnw verify` en `api/` (formato con Spotless, compilación con `-Xlint:all,-serial,-classfile -Werror`, pruebas unitarias, de integración y de arquitectura y cobertura con JaCoCo) y Vitest en `web/`. `make verify` añade el lint de `web/` y su compilación de producción. En `api/`, el formato es Palantir Java Format y en `web/`, Prettier (`npm run lint` también lo comprueba); `make format` aplica los dos. Las dos categorías de lint excluidas (`serial` y `classfile`) se justifican en el `pom.xml`.
 
 `web/` ejecuta sus pruebas con `NODE_OPTIONS=--no-experimental-webstorage`: desde Node 25, el `localStorage` propio de Node tapa el de jsdom y queda sin definir.
 
@@ -26,14 +27,15 @@ Desde la raíz del repositorio:
 | API | 8080 | lee `api/.env` (copia de `api/.env.example`) |
 | Web | 4200 | apunta a `http://localhost:8080/api/v1` |
 
-Variables de la API (`api/.env.example`): conexión a la base de datos, `LINKLY_BASE_URL`, `CORS_ORIGINS`, `GEOIP_DB_PATH` y los límites de `RATE_LIMIT_*`.
+Variables de la API (`api/.env.example`): conexión a la base de datos, `LINKLY_BASE_URL`, `CORS_ORIGINS` y los límites de `RATE_LIMIT_*`.
 
 Imágenes Docker: `api/docker/Dockerfile` y `web/docker/Dockerfile` (Nginx; la URL de la API llega con el build arg `API_BASE_URL`).
 
 ## Cobertura
 
 - Umbral: 100 % de líneas, ramas, funciones y sentencias en `api/` y `web/`, medido por el comando de pruebas.
-- Estado: pendiente de activar; el código viene de dos repositorios anteriores sin umbral y se lleva al 100 % en ramas propias antes de la primera versión.
+- `api/`: JaCoCo (`jacoco:check` en `verify`) exige el 100 % de instrucciones, ramas, líneas y métodos. Exclusión: `LinklyApplication`, solo el arranque de Spring sin lógica.
+- `web/`: Vitest con `@vitest/coverage-v8` y `coverageThresholds` al 100 % en `angular.json`. Exclusiones: `src/main.ts` y `src/app/app.config.ts` (arranque y registro de proveedores, sin lógica), `src/environments/**` (configuración) y `src/test-setup.ts` (preparación de las pruebas).
 
 ## Ramas y entornos
 

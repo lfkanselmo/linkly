@@ -1,11 +1,11 @@
 package com.linkly.domain.codec;
 
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
-
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class Base62CodecTest {
 
@@ -23,13 +23,11 @@ class Base62CodecTest {
 
     @Test
     void rejectsNegativeValues() {
-        assertThatThrownBy(() -> Base62Codec.encode(-1))
-                .isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> Base62Codec.encode(-1)).isInstanceOf(IllegalArgumentException.class);
     }
 
     @Test
     void rejectsInvalidCharactersOnDecode() {
-        assertThatThrownBy(() -> Base62Codec.decode("abc!"))
-                .isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> Base62Codec.decode("abc!")).isInstanceOf(IllegalArgumentException.class);
     }
 }
