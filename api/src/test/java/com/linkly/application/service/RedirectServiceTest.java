@@ -16,7 +16,7 @@ import com.linkly.domain.port.ClickPublisher;
 import com.linkly.domain.port.UrlRepository;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.assertj.core.api.Assertions.catchThrowable;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -41,11 +41,24 @@ class RedirectServiceTest {
     }
 
     @Test
-    void rejectsALinkThatExpiredBeforeTheCurrentInstant() {
-        givenALinkExpiringAt(NOW.minusSeconds(60));
+    void stillRedirectsAtTheExactExpirationInstant() {
+        givenALinkExpiringAt(NOW);
 
-        assertThatThrownBy(() -> service.resolve(SHORT_CODE, "203.0.113.1", "agent", null))
-                .isInstanceOf(LinkExpiredException.class);
+        URI target = service.resolve(SHORT_CODE, "203.0.113.1", "agent", null);
+
+        assertThat(target).isEqualTo(URI.create("https://example.com"));
+    }
+
+    @Test
+    void rejectsALinkThatExpiredBeforeTheInjectedInstantEvenIfStillValidToday() {
+        Instant farFuture = Instant.parse("2100-01-01T00:00:00Z");
+        RedirectService serviceInTheFuture =
+                new RedirectService(urlRepository, clickPublisher, Clock.fixed(farFuture, ZoneOffset.UTC));
+        givenALinkExpiringAt(farFuture.minusSeconds(60));
+
+        Throwable thrown = catchThrowable(() -> serviceInTheFuture.resolve(SHORT_CODE, "203.0.113.1", "agent", null));
+
+        assertThat(thrown).isInstanceOf(LinkExpiredException.class);
     }
 
     @Test
