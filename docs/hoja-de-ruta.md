@@ -1,6 +1,6 @@
 # Hoja de ruta
 
-Avance del proyecto por versión. Cada tarea marcada `[x]` está integrada en `develop`; una versión con su etiqueta en `main` está publicada. Formato: `- [ ] Tarea · \`rama\` · bloqueada: motivo` (la rama y el bloqueo son opcionales).
+Avance del proyecto por versión (R-015). Casillas: `[ ]` pendiente, `[~]` en curso, `[!]` bloqueada y `[x]` hecha, es decir, integrada en `develop`; una versión con su etiqueta en `main` está publicada. `## Historial` solo crece: una entrada fechada por cada integración, tarea nueva, bloqueo o publicación.
 
 ## v0.1.0 · Acortador con analítica
 
@@ -17,3 +17,14 @@ Avance del proyecto por versión. Cada tarea marcada `[x]` está integrada en `d
 - [ ] Observabilidad de extremo a extremo
 - [ ] Manejo de errores con catálogo de códigos
 - [ ] Decisión del nivel de auditoría
+
+## Historial
+
+- 2026-12-13 · Integrada `chore/calidad-api`: calidad y cobertura de la API
+- 2026-12-13 · Integrada `chore/reloj-inyectado`: reloj inyectado
+- 2026-12-13 · Integrada `chore/calidad-web`: calidad web
+- 2026-12-13 · Integrada `chore/fija-postgres-pruebas`: PostgreSQL fijado en las pruebas
+- 2026-12-13 · Integrada `chore/actualiza-angular-22`: Angular 22
+- 2026-12-13 · Integrada `chore/version-0.1.0`: versión 0.1.0
+- 2026-12-13 · Publicada v0.1.0
+- 2026-12-26 · Hoja de ruta integrada en `develop`, con estados e historial (R-015)
